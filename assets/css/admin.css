@@ -1,0 +1,94 @@
+.optionsprout-admin {
+	padding: 12px;
+}
+
+.optionsprout-admin__intro {
+	margin: 0 0 12px;
+	color: #646970;
+}
+
+.optionsprout-addon-row {
+	margin-bottom: 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.optionsprout-addon-row__header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	border-bottom: 1px solid #f0f0f1;
+	background: #f6f7f7;
+}
+
+.optionsprout-addon-row__handle {
+	color: #8c8f94;
+	cursor: move;
+}
+
+.optionsprout-addon-row__title {
+	flex: 1;
+}
+
+.optionsprout-addon-row__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 16px;
+	padding: 4px 12px;
+}
+
+.optionsprout-addon-row__wide {
+	grid-column: 1 / -1;
+}
+
+/* Override WooCommerce's floated label layout inside our grid. */
+#optionsprout_product_data .optionsprout-addon-row .form-field {
+	margin: 8px 0;
+	padding: 0;
+}
+
+#optionsprout_product_data .optionsprout-addon-row .form-field label {
+	display: block;
+	float: none;
+	width: auto;
+	margin: 0 0 4px;
+}
+
+#optionsprout_product_data .optionsprout-addon-row input[type="text"],
+#optionsprout_product_data .optionsprout-addon-row input[type="number"],
+#optionsprout_product_data .optionsprout-addon-row select,
+#optionsprout_product_data .optionsprout-addon-row textarea {
+	width: 100%;
+	float: none;
+}
+
+#optionsprout_product_data .optionsprout-addon-row input[type="checkbox"] {
+	margin-right: 4px;
+}
+
+#optionsprout_product_data .optionsprout-addon-row .description {
+	display: block;
+	margin: 4px 0 0;
+}
+
+/* Type-specific fields. */
+.optionsprout-addon-row:not([data-type="text"]) .show-if-text,
+.optionsprout-addon-row:not([data-type="select"]) .show-if-select,
+.optionsprout-addon-row[data-type="select"] .hide-if-select {
+	display: none;
+}
+
+.optionsprout-addon-row--placeholder {
+	height: 60px;
+	margin-bottom: 12px;
+	border: 2px dashed #c3c4c7;
+	border-radius: 4px;
+}
+
+@media (max-width: 782px) {
+	.optionsprout-addon-row__grid {
+		grid-template-columns: 1fr;
+	}
+}

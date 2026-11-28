@@ -1,0 +1,82 @@
+.optionsprout {
+	margin: 0 0 1.5em;
+	width: 100%;
+}
+
+.optionsprout-addon {
+	margin-bottom: 1em;
+}
+
+.optionsprout-addon__label {
+	display: block;
+	margin-bottom: 0.35em;
+	font-weight: 600;
+}
+
+.optionsprout-addon__label--inline {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	font-weight: 400;
+	cursor: pointer;
+}
+
+.optionsprout-addon__price {
+	font-weight: 400;
+	opacity: 0.75;
+}
+
+.optionsprout-addon__input,
+.optionsprout-addon__select {
+	width: 100%;
+	max-width: 420px;
+}
+
+.optionsprout-addon__counter,
+.optionsprout-addon__description {
+	display: block;
+	margin: 0.35em 0 0;
+	font-size: 0.875em;
+	opacity: 0.7;
+}
+
+.optionsprout__summary:empty {
+	display: none;
+}
+
+.optionsprout__totals {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 0.35em 1em;
+	max-width: 420px;
+	margin: 1em 0 0;
+	padding: 1em;
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	border-radius: 6px;
+	transition: opacity 0.2s ease;
+}
+
+.optionsprout__totals dt,
+.optionsprout__totals dd {
+	margin: 0;
+}
+
+.optionsprout__totals dd {
+	text-align: right;
+}
+
+.optionsprout__totals .optionsprout__grand {
+	padding-top: 0.5em;
+	border-top: 1px solid rgba(0, 0, 0, 0.1);
+	font-weight: 700;
+}
+
+.optionsprout.is-loading .optionsprout__totals {
+	opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.optionsprout__totals {
+		transition: none;
+	}
+}

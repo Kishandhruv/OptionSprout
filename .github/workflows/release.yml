@@ -1,0 +1,21 @@
+name: Release
+
+# Push a tag like v1.0.0 to publish a GitHub Release with an installable zip.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # .gitattributes export-ignore keeps tests and dev files out of the zip.
+      - run: git archive --format=zip --prefix=optionsprout/ -o optionsprout.zip HEAD
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: optionsprout.zip
+          generate_release_notes: true
