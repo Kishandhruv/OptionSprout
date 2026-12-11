@@ -71,11 +71,13 @@ class Product_Tab {
 	public function render_panel() {
 		global $product_object;
 
-		$addons = $product_object instanceof \WC_Product
-			? Addons::normalize_list( (array) $product_object->get_meta( Addons::META_KEY ) )
-			: array();
+		if ( ! $product_object instanceof \WC_Product ) {
+			return;
+		}
+		$addons = Addons::normalize_list( (array) $product_object->get_meta( Addons::META_KEY ) );
 		?>
 		<div id="optionsprout_product_data" class="panel woocommerce_options_panel hidden">
+			<?php wp_nonce_field( 'optionsprout_save_' . $product_object->get_id(), 'optionsprout_nonce', false ); ?>
 			<div class="optionsprout-admin">
 				<p class="optionsprout-admin__intro">
 					<?php esc_html_e( 'Extra options customers can choose on the product page. Prices are added to the product price per item.', 'optionsprout' ); ?>
@@ -209,7 +211,12 @@ class Product_Tab {
 	 * @param \WC_Product $product Product being saved.
 	 */
 	public function save( $product ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce checked by WooCommerce; sanitised in sanitize_rows().
+		if ( ! current_user_can( 'edit_post', $product->get_id() ) || ! isset( $_POST['optionsprout_nonce'] ) || ! is_string( $_POST['optionsprout_nonce'] )
+			|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['optionsprout_nonce'] ) ), 'optionsprout_save_' . $product->get_id() ) ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised per field in sanitize_rows().
 		$rows   = isset( $_POST['optionsprout'] ) && is_array( $_POST['optionsprout'] ) ? wp_unslash( $_POST['optionsprout'] ) : array();
 		$addons = Addons::normalize_list( $this->sanitize_rows( $rows ) );
 

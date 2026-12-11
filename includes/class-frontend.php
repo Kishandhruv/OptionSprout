@@ -131,13 +131,16 @@ class Frontend {
 	 */
 	public function ajax_price() {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- read-only endpoint, see docblock.
-		$product_id   = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
-		$variation_id = isset( $_POST['variation_id'] ) ? absint( $_POST['variation_id'] ) : 0;
-		$quantity     = isset( $_POST['quantity'] ) ? max( 1, wc_stock_amount( wp_unslash( $_POST['quantity'] ) ) ) : 1; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- wc_stock_amount casts to a number.
+		$product_id   = isset( $_POST['product_id'] ) && is_string( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
+		$variation_id = isset( $_POST['variation_id'] ) && is_string( $_POST['variation_id'] ) ? absint( $_POST['variation_id'] ) : 0;
+		$amount       = isset( $_POST['quantity'] ) && is_string( $_POST['quantity'] ) ? sanitize_text_field( wp_unslash( $_POST['quantity'] ) ) : '';
 		// phpcs:enable
+		$quantity = is_numeric( $amount ) && is_finite( (float) $amount ) && $amount >= 1 && $amount <= PHP_INT_MAX
+			? max( 1, wc_stock_amount( $amount ) )
+			: 1;
 
 		$parent = wc_get_product( $product_id );
-		if ( ! $parent ) {
+		if ( ! $parent || $parent->is_type( 'variation' ) || 'publish' !== $parent->get_status() || post_password_required( $product_id ) ) {
 			wp_send_json_error( null, 404 );
 		}
 
@@ -145,7 +148,7 @@ class Frontend {
 		$product = $parent;
 		if ( $parent->is_type( 'variable' ) ) {
 			$variation = $variation_id ? wc_get_product( $variation_id ) : null;
-			if ( ! $variation || $variation->get_parent_id() !== $parent->get_id() ) {
+			if ( ! $variation || ! $variation->is_type( 'variation' ) || 'publish' !== $variation->get_status() || $variation->get_parent_id() !== $parent->get_id() ) {
 				wp_send_json_success( array( 'html' => '' ) );
 			}
 			$product = $variation;

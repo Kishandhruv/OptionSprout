@@ -146,6 +146,10 @@ class Cart {
 	 * @return bool
 	 */
 	private function is_order_again() {
-		return isset( $_GET['order_again'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WooCommerce verifies the order-again nonce itself.
+		return isset( $_GET['order_again'], $_GET['_wpnonce'] )
+			&& is_string( $_GET['order_again'] ) && is_string( $_GET['_wpnonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'woocommerce-order_again' )
+			&& current_user_can( 'order_again', absint( $_GET['order_again'] ) ) // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce maps this order capability.
+			&& did_action( 'woocommerce_load_cart_from_session' ) && ! did_action( 'woocommerce_cart_loaded_from_session' );
 	}
 }
