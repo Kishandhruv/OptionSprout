@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:          OptionSprout — Product Add-ons for WooCommerce
+ * Plugin Name:          OptionSprout - Product Add-ons for WooCommerce
  * Description:          Add paid extra options to WooCommerce products (gift wrap, engraving text, checkbox and dropdown add-ons) with live price updates. Saved to cart, orders and emails. HPOS compatible.
  * Version:              1.0.0
  * Requires at least:    6.5

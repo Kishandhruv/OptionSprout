@@ -1,4 +1,4 @@
-# OptionSprout — User Guide
+# OptionSprout - User Guide
 
 A step-by-step guide to installing OptionSprout and selling products with paid extra options such as gift wrap, engraving and ribbon colors. For developer documentation (hooks, architecture, tests) see [README.md](README.md).
 

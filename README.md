@@ -1,4 +1,6 @@
-# OptionSprout — Product Add-ons for WooCommerce
+# OptionSprout - Product Add-ons for WooCommerce
+
+<img src=".wordpress-org/icon-128x128.png" alt="OptionSprout" width="80" align="right">
 
 ![WooCommerce](https://img.shields.io/badge/WooCommerce-8.0%2B-96588A?logo=woocommerce&logoColor=white)
 ![WordPress](https://img.shields.io/badge/WordPress-6.5%2B-21759B?logo=wordpress&logoColor=white)
@@ -7,11 +9,11 @@
 ![CI](https://github.com/Kishandhruv/optionsprout/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-GPLv2%2B-blue)
 
-> 📘 **New here?** The [User Guide](USER_GUIDE.md) walks through installation and every feature step by step.
+Offer gift wrapping, custom engraving and other paid extras on WooCommerce products. Shoppers see the price change as they choose options. Their selections appear in the cart, checkout, order details and emails.
 
-Let customers personalise products with **paid extra options**: gift wrap, engraving text, add-on checkboxes and dropdowns. The price updates live on the product page, and the choices are carried through the cart, checkout, order admin and emails.
+[Get OptionSprout on WordPress.org](https://wordpress.org/plugins/optionsprout/) · [User guide](USER_GUIDE.md) · [Changelog](CHANGELOG.md)
 
-<!-- Add a GIF here: assets/screenshots/demo.gif (admin tab → product page → cart → order email) -->
+<img src=".wordpress-org/screenshot-5.png" alt="Illustration of a shopper choosing a paid gift box add-on" width="480">
 
 ## Features
 
@@ -59,6 +61,12 @@ Product page ──(debounced WC-AJAX)──► Pricing::build_selections() ◄�
 The plugin never touches `wp_posts`/`wp_postmeta` for orders. Order data is written only through `WC_Order_Item::add_meta_data()`, so it works the same with legacy storage and custom order tables.
 
 ## Installation
+
+With WooCommerce active, open **Plugins → Add New Plugin**, search for **OptionSprout**, then select **Install Now** and **Activate**. Edit a product and open **Product data → Add-ons** to configure its options.
+
+You can also download OptionSprout from its [WordPress.org listing](https://wordpress.org/plugins/optionsprout/) or browse the released source in the [SVN repository](https://plugins.svn.wordpress.org/optionsprout/).
+
+### Manual installation from GitHub
 
 1. Download `optionsprout.zip` from [Releases](https://github.com/Kishandhruv/optionsprout/releases).
 2. **Plugins → Add New → Upload Plugin**, then activate (WooCommerce must be active).
@@ -116,6 +124,8 @@ foreach ( $order->get_items() as $item ) {
 
 ```
 optionsprout/
+├── .wordpress-org/                 # Directory banners, icons and numbered screenshots
+├── assets/branding/                # Original 1024 px icon
 ├── optionsprout.php       # Header, HPOS declaration, bootstrap
 ├── includes/
 │   ├── class-plugin.php            # Loads components when WooCommerce is active

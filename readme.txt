@@ -1,4 +1,4 @@
-=== OptionSprout — Product Add-ons for WooCommerce ===
+=== OptionSprout - Product Add-ons for WooCommerce ===
 Contributors: kishand01
 Tags: woocommerce, product add-ons, gift wrap, engraving, extra options
 Requires at least: 6.5
@@ -34,6 +34,15 @@ Copy `templates/product-addons.php` to `yourtheme/optionsprout/product-addons.ph
 = What happens to my data when I delete the plugin? =
 
 Add-on settings on products are removed. Add-ons saved on existing orders are kept.
+
+== Screenshots ==
+
+1. Product page illustration showing WooCommerce color and size choices alongside the cart button.
+2. Personalization example. OptionSprout accepts custom text. The illustrated font picker is a concept.
+3. Image upload concept. OptionSprout 1.0.0 does not include file uploads.
+4. Variation example. WooCommerce manages product colors and sizes alongside OptionSprout add-ons.
+5. Checkbox add-ons illustration with a paid gift box selected.
+6. Customization concept. OptionSprout updates the price as shoppers select extras. It does not render a live product image.
 
 == Changelog ==
 

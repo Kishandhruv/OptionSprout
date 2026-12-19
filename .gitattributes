@@ -1,7 +1,8 @@
 # Files excluded from the release zip (git archive).
 /.github            export-ignore
 /tests              export-ignore
-/assets/screenshots export-ignore
+/.wordpress-org     export-ignore
+/assets/branding    export-ignore
 /languages/.gitkeep export-ignore
 /.editorconfig      export-ignore
 /.gitattributes     export-ignore
